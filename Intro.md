@@ -55,3 +55,10 @@ In the above example, the `printf` is used to write to the console. On your Ubun
 
 A C program does not really require the standard C library. Some parts of the wiki, i will try to explain the places where the C library is not required and when we should and shouldn't use it.
 
+The `return` statement at the end is required if the function is required to return back to the caller.
+
+Since `main` is the starting point of the program, the caller is generally the shell in this case and the console gets the result. Doing `echo $?` on the Ubuntu terminal shows the return status of the program.
+
+This has many useful cases when writing programs for Linux. This is explained in the coming sections.
+
+
