@@ -48,6 +48,34 @@ struct personal_detail_list {
 
 The above structure defines a structure which then contain an array of structures and an integer variable that informs how many such array items it contains.
 
+## No named structs
+
+```c
+struct item {
+    uint32_t id;
+    struct {
+        uint32_t inner;
+    } r;
+};
+```
+
+The internal structure does not need a name to reference it. To access the variable `inner` simply use,
+
+```c
+struct item i;
+uint32_t inner = i.r.inner;
+```
+
+It is not required to define the inner structure variable `r` as well. Without defining it, the compilation works.
+To access the variable `inner` in this case is,
+
+```c
+struct item i;
+uint32_t inner = i.inner;
+```
+
+The optional use of this variable declaration would be useful when reading the code making the variable type mean more meaning.
+
 ## Packed structures and Alignment
 
 ```c
@@ -85,7 +113,7 @@ struct ip_hdr {
 } __attribute__ ((aligned(32)));
 ```
 
-Running `sizeof(struct ip_hdr)` returns 32 bytes instead of 20.
+Running `sizeof(struct ip_hdr)` returns 32 bytes instead of 20. Example test: https://godbolt.org/z/ae6xxK7ne
 
 **Usecases:**
 
@@ -120,7 +148,7 @@ Adding packed on the above structure returns 1 byte.
 Example test: https://godbolt.org/z/7d4Yqqbf9
 
 
-## Structure pointers
+## Structures that refer themselves
 
 Structure of same type can be placed in the same structure with a pointer.
 
