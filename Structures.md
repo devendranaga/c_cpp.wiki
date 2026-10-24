@@ -48,7 +48,7 @@ struct personal_detail_list {
 
 The above structure defines a structure which then contain an array of structures and an integer variable that informs how many such array items it contains.
 
-## Packed structures
+## Packed structures and Alignment
 
 ```c
 struct ingress_frame {
@@ -65,6 +65,39 @@ typedef struct ingress_frame __attribute__ ((__packed__)) {
     uint16_t frame_len;
 };
 ```
+
+Example of an Aligned structure,
+
+```c
+struct ip_hdr {
+    uint32_t version:4;
+    uint32_t ihl:4;
+    uint32_t dscp:6;
+    uint32_t ecn:2;
+    uint16_t total_len;
+    uint16_t id;
+    uint16_t flags_fragoff;
+    uint8_t ttl;
+    uint8_t protocol;
+    uint16_t chksum;
+    uint32_t src_ipaddr;
+    uint32_t dst_ipaddr;
+} __attribute__ ((aligned(32)));
+```
+
+Running `sizeof(struct ip_hdr)` returns 32 bytes instead of 20.
+
+**Usecases:**
+
+1. Alignment to a cacheline size prevents false sharing by other parts of the code / programs. This helps maximize the performance of the program by using the data structure directly from the cache instead of fetching it from the RAM or other intermediate storage.
+
+2. Some architectures such as Cortex-M7 or Cortex-R52 require the variable sizes must be multiples of word (4 bytes). Not aligning to the word boundary would result in a data abort exception.
+
+3. Some architectures provide the performance optimizations such as special instructions that can operate on a word or double word aligned data byte order.
+
+4. DMA controllers require the buffers to be aligned multiples of the word / DMA beat length bytes.
+
+
 
 ## Bit fields
 
