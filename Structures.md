@@ -87,5 +87,26 @@ Adding packed on the above structure returns 1 byte.
 Example test: https://godbolt.org/z/7d4Yqqbf9
 
 
+## Structure pointers
+
+Structure of same type can be placed in the same structure with a pointer.
+
+```c
+struct ingress_frame {
+    uint8_t rx_bytes[2048];
+    uint16_t rx_len;
+
+    struct ingress_frame *next;
+};
+```
+
+Defining the variable instead of a pointer would have the compiler resolve the type of the next variable. Without the type deduction the compiler cannot allocate memory for this variable. Declaring the `next` field as a variable would then mean that its a recursion and that the `next` can contain further of such types as infinitely possible. Example of compiler failure: https://godbolt.org/z/39Gc766bs
+
+Pointers are 8 bytes on 64 bits and 4 bytes on 32 bits architectures and so the type deduction is not really required if the `next` becomes a pointer.
+
+The usecases of self referential structures are with data structures such as lists, queues, stacks, and trees. We will not cover these in this wiki.
+
+
+
 
 
