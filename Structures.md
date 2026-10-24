@@ -24,7 +24,7 @@ There are many ways to initialize the structures,
 ```c
 struct personal_details p;
 
-strcpy(p.name, "hari");
+strcpy(p.name, "Hari");
 p.age = 34;
 ```
 
@@ -36,3 +36,56 @@ struct personal_details p = {
     .age = 34,
 };
 ```
+
+Arrays can be part of the structure as well.
+
+```c
+struct personal_detail_list {
+    struct personal_details p[256];
+    uint32_t num_details;
+};
+```
+
+The above structure defines a structure which then contain an array of structures and an integer variable that informs how many such array items it contains.
+
+## Packed structures
+
+```c
+struct ingress_frame {
+    uint8_t rx_buf[2048];
+    uint16_t frame_len;
+} __attribute__ ((__packed__));
+```
+
+When defining packed for the `typedef` declare it as follows:
+
+```c
+typedef struct ingress_frame __attribute__ ((__packed__)) {
+    uint8_t rx_buf[2048];
+    uint16_t frame_len;
+};
+```
+
+## Bit fields
+
+```c
+struct tcp_flags {
+    uint32_t ecn:1;
+    uint32_t syn:1;
+    uint32_t fin:1;
+    uint32_t ece:1;
+    uint32_t urg:1;
+    uint32_t ack:1;
+    uint32_t psh:1;
+};
+```
+
+Running `sizeof(struct tcp_flags)` on an AARCH64 gcc gives 4 bytes because the compiler aligns the structure to the architecture width by adding the unused pad bits to round to 32 bits.
+
+Adding packed on the above structure returns 1 byte.
+
+Example test: https://godbolt.org/z/7d4Yqqbf9
+
+
+
+
