@@ -61,4 +61,9 @@ Since `main` is the starting point of the program, the caller is generally the s
 
 This has many useful cases when writing programs for Linux. This is explained in the coming sections.
 
+Most statements in C end with a semicolon `;`. This is the standard syntax defined by the C language.
+
+Every function starts with `{` and ends with `}`.
+
+
 
