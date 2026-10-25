@@ -1,6 +1,6 @@
 # C memory allocator
 
-C library provides three APIs to perform memory allocation.
+C library provides three APIs to perform memory allocation. Use `stdlib.h` for the function prototype definitions.
 
 1. `malloc`: allocates memory
 2. `calloc`: allocates and zeros the allocated memory
@@ -60,5 +60,31 @@ Out of bounds accesses silently results in memory access violations and results 
 The allocated array is an integer array and can only hold 4 items. This means accessing anything out of the array bounds results in memory violation.
 
 For example, setting `a[4] = 5` results in a memory violation.
+
+Calloc prototype: `void *calloc(size num_elements, size_t size);`
+
+Example `calloc` usage:
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int *a;
+
+    a = calloc(4, sizeof(int));
+    if (!a) {
+        return -1;
+    }
+
+    printf("%d %d %d %d\n", a[0], a[1], a[2], a[3]);
+
+    free(a);
+    return 0;
+}
+```
+
+This program prints all 0s showing that `calloc` clears off all the allocated memory.
 
 # Linux memory allocator
