@@ -7,7 +7,7 @@ On a MMU based system running Linux, these addresses are virtual addresses somet
 
 It is important to know this and the keyword `volatile` when discussing the pointers in depth.
 
-## Pointer to array
+## Pointer to arrays
 
 ## Pointer to strings
 
