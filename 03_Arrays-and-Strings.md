@@ -97,6 +97,35 @@ Array of characters terminated with `NUL` or `\0`.
 
 **strlen**
 
+The `my_strlen` function looks for the null termination (`\0`) and if its matched the loop terminates. The counter counts up in the loop until the condition in the loop fails.
+
+Below is a sample implementation:
+
+```c
+str = "Hello";
+count = 0;
+
+while (*str) {
+    count ++;
+    str ++;
+}
+```
+
+Otherways to do it more elegantly,
+
+```c
+str = "Hello";
+count = 0;
+
+while (str[count] != '\0') {
+    count ++;
+}
+```
+
+Assume that `count` is set to 0 in the beginning. `*str` is simply checked instead of comparing it against `*str != '\0'` because both are similar.
+
+Example strlen program: https://godbolt.org/z/Mzo45Pq6c
+
 **strcmp**
 
 **strchr**
