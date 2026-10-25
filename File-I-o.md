@@ -55,3 +55,5 @@ int main()
 ## Linux file syscalls
 
 ## Linux mmap based file operations
+
+## Stat syscall
