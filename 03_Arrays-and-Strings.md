@@ -85,6 +85,9 @@ int main()
 }
 ```
 
+**2-D arrays**
+
+**3-D arrays**
 
 # Strings
 
@@ -92,5 +95,23 @@ Array of characters terminated with `NUL` or `\0`.
 
 `char str[] = {'H', 'e', 'l', 'l', 'o', '\0'};`
 
+**strlen**
+
+**strcmp**
+
+**strchr**
+
+**strcpy**
+
 ## Array of structures
 
+List of structures can be represented in an array format. See `structures` section in the wiki for more details on structures.
+
+```c
+struct item {
+    int a;
+    int r;
+};
+
+struct item items[20];
+```
