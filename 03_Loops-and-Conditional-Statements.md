@@ -39,8 +39,55 @@ if (a % 2 == 0) {
 }
 ```
 
+**if..else if**
+
+```c
+int a = 4;
+
+if (a == 2) {
+    printf("a is 2\n");
+} else if (a == 3) {
+    printf("a is 3\n");
+} else if (a == 4) {
+    printf("a is 4\n");
+} else {
+    printf("none of the values 2, 3 or 4\n");
+}
+```
 
 # for
+
+```c
+for (int i = 0; i < 5; i ++) {
+    printf("i = %d\n", i);
+}
+```
+
+**Otherways to write the for loop**
+
+```c
+i = 0;
+for (; i < 5; ) {
+    printf("i = %d\n", i);
+    i ++;
+}
+```
+
+**decrement operation**
+
+```c
+for (i = 5; i > 0; i --) {
+    printf("i = %d\n", i);
+}
+```
+
+**Infinite loop**
+
+```c
+for (;;) {
+    printf("Hello\n");
+}
+```
 
 # while
 
