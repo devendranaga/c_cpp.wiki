@@ -54,4 +54,15 @@ enum {
 int protocol = Tcp;
 ```
 
+Enumerations are generally signed integers. So to make it implicitly unsigned integer, the last element can be assigned to unsigned int max which is `0xFFFFFFFF`.
+
+```c
+enum {
+    Apple = 1,
+    Orange = 2,
+    Banana = 0xFFFFFFFF
+};
+```
+
+
 
