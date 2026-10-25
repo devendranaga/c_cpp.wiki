@@ -107,3 +107,11 @@ The following table defines the format specifiers:
 | 4 | `~` | Negate |
 | 5 | `++` | increment operator |
 | 6 | `--` | decrement operator |
+| 7 | `+` | addition operator |
+| 8 | `-` | subtraction operator |
+| 9 | `*` | multiplication operator |
+| 10 | `/` | division operator |
+| 11 | `%` | modulo operator |
+
+Example operations here: https://godbolt.org/z/ad6nfTh9d
+
