@@ -115,3 +115,12 @@ The following table defines the format specifiers:
 
 Example operations here: https://godbolt.org/z/ad6nfTh9d
 
+**sizeof** operator
+
+`sizeof` is a compile time operator defined by the language. Not part of the C library.
+
+```c
+int int_size = sizeof(int); // defines size of integer
+
+int r = sizeof(int_size); // can give type or variable name
+```
