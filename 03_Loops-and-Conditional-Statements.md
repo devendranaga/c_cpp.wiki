@@ -58,6 +58,14 @@ if (a == 2) {
 # for
 
 ```c
+for (initialization; comparison ; increment / decrement) {
+    ...
+}
+```
+
+Examples:
+
+```c
 for (int i = 0; i < 5; i ++) {
     printf("i = %d\n", i);
 }
@@ -91,7 +99,72 @@ for (;;) {
 
 # while
 
+Similar to for loop but only check. Initialization and post increment / decrement operations are not available.
+
+Example while,
+
+```c
+int i = 0;
+
+while (i < 5) {
+    printf("i = %d\n", i);
+    i ++;
+}
+```
+
+Not having `i ++` there results in an infinite loop.
+
+Valid expressions in `while` are similar to that of values in `for` condition.
+
+```c
+int i = 0;
+
+while (i) {
+    printf("i = %d\n", i);
+    i ++;
+}
+```
+
+similar to the `if` statement, the statement in the `while` loop never gets executed.
+
+**Infinite loop:**
+
+```c
+int i = 0;
+
+while (1) {
+    printf("i = %d\n", i);
+    i ++;
+}
+```
+
 # do.. while
+
+In `do.. while` it will execute first and then performs the checks. This means the loop runs exactly once at minimum.
+
+**Example do.. while:**
+
+```c
+int i = 0;
+
+do {
+    printf("i = %d\n", i);
+    i ++;
+} while (i < 5);
+```
+
+Example code: https://godbolt.org/z/4c1Gq41M7
+
+The code shown above where the `while` never executes, in here, the code executes in infinite loop.
+
+```c
+int i = 0;
+
+do {
+    printf("i = %d\n", i);
+    i ++;
+} while (i);
+```
 
 # switch
 
