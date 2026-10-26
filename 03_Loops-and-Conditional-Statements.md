@@ -168,4 +168,95 @@ do {
 
 # switch
 
+The `switch` statement is always followed by a `case` and `break` statements. Sometimes a `default` statement at the end.
+
+The `default` case is executed when no matching is found.
+
+Example `switch` case.
+
+```c
+int r = 1;
+
+switch (r) {
+    case 1:
+        printf("in 1\n");
+    break;
+    case 2:
+        printf("in 2\n");
+    break;
+    default:
+        printf("unknown value of r = %d\n", r);
+    break;
+}
+```
+
+Without giving the `break` statement in the middle, makes the cases execute. Below line makes cases 1 and 2 execute together.
+
+```c
+int r = 1;
+
+switch (r) {
+    case 1:
+        printf("in 1\n");
+    case 2:
+        printf("in 2\n");
+    break;
+    default:
+        printf("unknown value of r = %d\n", r);
+    break;
+}
+```
+
+we cannot declare variable in the `switch` case. To do that, use `{` and `}` within the `case` statement.
+
+```c
+int r = 1;
+
+switch (r) {
+    case 1: {
+        int p = 2;
+
+        printf("in 1 p = %d\n", p);
+    } break;
+    case 2:
+        printf("in 2\n");
+    break;
+}
+```
+
 # goto
+
+Main usecases of goto are to jump to a specific location in the program.
+
+For example error path deinitialization,
+
+```c
+int raw_sock_init(const char *ifname)
+{
+    int s = socket(AF_PACKET, SOCK_RAW, 0);
+    if (s < 0) {
+        return -1;
+    }
+
+    int ret = raw_sock_set_ifpromisc(fd);
+    if (ret < 0) {
+        goto err;
+    }
+
+    ret = raw_sock_get_mac(fd);
+    if (ret < 0) {
+        goto err;
+    }
+
+    return fd;
+
+err:
+    if (s >= 0) {
+        close(s);
+    }
+
+    return -1;
+}
+```
+
+Shows that the `goto err` jumps to the deinitialization path in the code, eventually closing the socket descriptor.
