@@ -24,7 +24,7 @@ Prototype: `void fclose(FILE *fp);`
 
 Prototype: `void *fgets(char *str, size_t size, FILE *fp);`
 
-Example file read:
+Example **file read**:
 
 ```c
 #include <stdio.h>
@@ -49,6 +49,40 @@ int main()
     return 0;
 }
 ```
+
+Observe that here `fgets` is used to only check the `NULL` validity and if its not null, the the buffer is used to print on the screen. If the `fgets` returns `NULL` the while statement breaks and the file is closed with `fclose`.
+
+Example **file write**:
+
+```c
+#include <stdio.h>
+
+int main()
+{
+    FILE *fp;
+
+    fp = fopen("./test", "w");
+    if (!fp) {
+        return -1;
+    }
+
+    fprintf(fp, "Hello\n");
+
+    fclose(fp);
+
+    return 0;
+}
+```
+
+Observe that we can use `fprintf` to write to the file.
+
+`fprintf` takes `FILE *` argument and accepts variable number of arguments. Alternatively `fprintf(stderr, "Hello\n");` prints the text on the console.
+
+There are 3 handles to handle the console that process owns.
+
+1. `stdin` : refers to the input stream.
+2. `stdout` : refers to the output stream. The underlying library / OS will buffer the stream before writing to the stream.
+3. `stderr` : refers to the output stream but no buffering. The data that's written will directly appear on the console.
 
 # Linux File I/O
 
